@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="calcKeysLayoutMargin">30dp</dimen>
+    <dimen name="regularButtonWidth">60dp</dimen>
+    <dimen name="regularButtonHeight">50dp</dimen>
+    <dimen name="regularButtonMargin">2dp</dimen>
+    <dimen name="calcDisplayMargin">30dp</dimen>
+</resources>
