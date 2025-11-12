@@ -5,4 +5,5 @@
     <dimen name="regularButtonHeight">50dp</dimen>
     <dimen name="regularButtonMargin">2dp</dimen>
     <dimen name="calcDisplayMargin">30dp</dimen>
+    <dimen name="displayTextSize">16sp</dimen>
 </resources>

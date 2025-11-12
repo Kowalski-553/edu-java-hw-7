@@ -212,6 +212,8 @@
         android:id="@+id/calcDisplay"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:text="@string/_0"
+        android:textSize="@dimen/displayTextSize"
         app:layout_constraintBottom_toTopOf="@id/calcKeys"
         app:layout_constraintTop_toTopOf="parent"
         android:layout_margin="@dimen/calcDisplayMargin"
