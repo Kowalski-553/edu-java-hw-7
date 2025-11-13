@@ -6,4 +6,5 @@
     <color name="regularButtonTextColor">#000000</color>
     <color name="actionButtonColor">#B96EE7</color>
     <color name="actionButtonTextColor">#FFFFFF</color>
+    <color name="displayBackground">#FDF8F3</color>
 </resources>
