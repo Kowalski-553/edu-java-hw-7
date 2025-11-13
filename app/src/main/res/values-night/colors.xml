@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="regularButtonColor">#3C3C3C</color>
+    <color name="regularButtonTextColor">#FFFFFF</color>
+    <color name="actionButtonColor">#401281</color>
+    <color name="actionButtonTextColor">#FFFFFF</color>
+</resources>
