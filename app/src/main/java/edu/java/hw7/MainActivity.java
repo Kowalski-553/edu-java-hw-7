@@ -87,10 +87,25 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private String evaluateExpression(String expression) {
+        if (expression == null || expression.isEmpty()) return "0";
+
+        // чтобы функция нас поняла, надо заменить символы.
+        // конечно, будет более оптимизированно использовать сразу нужные символы, но на дисплее красивее смотрятся символы × и ÷
+        expression = expression.replace('×', '*').replace('÷', '/');
+
         try {
-            return "Вычисления пока не работают";
+            double result = new net.objecthunter.exp4j.ExpressionBuilder(expression)
+                    .build()
+                    .evaluate();
+
+            // если ответ целое число - убираем дробную часть
+            if (result == (long) result) {
+                return String.valueOf((long) result);
+            } else {
+                return String.valueOf(result);
+            }
         } catch (Exception e) {
-            return "Error";
+            return "Ошибка вычислений, попробуйте снова";
         }
     }
 
