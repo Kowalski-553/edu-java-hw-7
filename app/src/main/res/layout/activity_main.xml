@@ -1,224 +1,248 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     tools:context=".MainActivity">
 
-
-
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/calcKeys"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_margin="@dimen/calcKeysLayoutMargin">
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
-        <Button
-            android:id="@+id/buttonOne"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            android:backgroundTint="@color/regularButtonColor"
-            android:text="@string/_1"
-            android:textColor="@color/regularButtonTextColor"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <Button
-            android:id="@+id/buttonTwo"
-            android:backgroundTint="@color/regularButtonColor"
-            android:text="@string/_2"
-            android:textColor="@color/regularButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintLeft_toRightOf="@id/buttonOne"/>
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
 
-        <Button
-            android:id="@+id/buttonThree"
-            android:backgroundTint="@color/regularButtonColor"
-            android:text="@string/_3"
-            android:textColor="@color/regularButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintLeft_toRightOf="@id/buttonTwo"/>
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/calcKeys"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_margin="@dimen/calcKeysLayoutMargin">
 
-        <Button
-            android:id="@+id/buttonFour"
-            android:backgroundTint="@color/regularButtonColor"
-            android:text="@string/_4"
-            android:textColor="@color/regularButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintTop_toBottomOf="@id/buttonOne"
-            app:layout_constraintLeft_toLeftOf="parent"/>
+            <Button
+                android:id="@+id/buttonOne"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                android:backgroundTint="@color/regularButtonColor"
+                android:text="@string/_1"
+                android:textColor="@color/regularButtonTextColor"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-        <Button
-            android:id="@+id/buttonFive"
-            android:backgroundTint="@color/regularButtonColor"
-            android:text="@string/_5"
-            android:textColor="@color/regularButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintTop_toBottomOf="@id/buttonOne"
-            app:layout_constraintLeft_toRightOf="@id/buttonFour"/>
+            <Button
+                android:id="@+id/buttonTwo"
+                android:backgroundTint="@color/regularButtonColor"
+                android:text="@string/_2"
+                android:textColor="@color/regularButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintLeft_toRightOf="@id/buttonOne"/>
 
-        <Button
-            android:id="@+id/buttonSix"
-            android:backgroundTint="@color/regularButtonColor"
-            android:text="@string/_6"
-            android:textColor="@color/regularButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintLeft_toRightOf="@id/buttonTwo"
-            app:layout_constraintStart_toEndOf="@+id/buttonFive"
-            app:layout_constraintTop_toBottomOf="@+id/buttonOne" />
+            <Button
+                android:id="@+id/buttonThree"
+                android:backgroundTint="@color/regularButtonColor"
+                android:text="@string/_3"
+                android:textColor="@color/regularButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintLeft_toRightOf="@id/buttonTwo"/>
 
-        <Button
-            android:id="@+id/buttonSeven"
-            android:backgroundTint="@color/regularButtonColor"
-            android:text="@string/_7"
-            android:textColor="@color/regularButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintTop_toBottomOf="@id/buttonFour"
-            app:layout_constraintLeft_toLeftOf="parent"/>
+            <Button
+                android:id="@+id/buttonFour"
+                android:backgroundTint="@color/regularButtonColor"
+                android:text="@string/_4"
+                android:textColor="@color/regularButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toBottomOf="@id/buttonOne"
+                app:layout_constraintLeft_toLeftOf="parent"/>
 
-        <Button
-            android:id="@+id/buttonEight"
-            android:backgroundTint="@color/regularButtonColor"
-            android:text="@string/_8"
-            android:textColor="@color/regularButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintTop_toBottomOf="@id/buttonFive"
-            app:layout_constraintLeft_toRightOf="@id/buttonSeven"/>
+            <Button
+                android:id="@+id/buttonFive"
+                android:backgroundTint="@color/regularButtonColor"
+                android:text="@string/_5"
+                android:textColor="@color/regularButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toBottomOf="@id/buttonOne"
+                app:layout_constraintLeft_toRightOf="@id/buttonFour"/>
 
-        <Button
-            android:id="@+id/buttonNine"
-            android:backgroundTint="@color/regularButtonColor"
-            android:text="@string/_9"
-            android:textColor="@color/regularButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintTop_toBottomOf="@id/buttonSix"
-            app:layout_constraintLeft_toRightOf="@id/buttonEight" />
+            <Button
+                android:id="@+id/buttonSix"
+                android:backgroundTint="@color/regularButtonColor"
+                android:text="@string/_6"
+                android:textColor="@color/regularButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintLeft_toRightOf="@id/buttonTwo"
+                app:layout_constraintStart_toEndOf="@+id/buttonFive"
+                app:layout_constraintTop_toBottomOf="@+id/buttonOne" />
 
-        <Button
-            android:id="@+id/buttonZero"
-            android:backgroundTint="@color/regularButtonColor"
+            <Button
+                android:id="@+id/buttonSeven"
+                android:backgroundTint="@color/regularButtonColor"
+                android:text="@string/_7"
+                android:textColor="@color/regularButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toBottomOf="@id/buttonFour"
+                app:layout_constraintLeft_toLeftOf="parent"/>
+
+            <Button
+                android:id="@+id/buttonEight"
+                android:backgroundTint="@color/regularButtonColor"
+                android:text="@string/_8"
+                android:textColor="@color/regularButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toBottomOf="@id/buttonFive"
+                app:layout_constraintLeft_toRightOf="@id/buttonSeven"/>
+
+            <Button
+                android:id="@+id/buttonNine"
+                android:backgroundTint="@color/regularButtonColor"
+                android:text="@string/_9"
+                android:textColor="@color/regularButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toBottomOf="@id/buttonSix"
+                app:layout_constraintLeft_toRightOf="@id/buttonEight" />
+
+            <Button
+                android:id="@+id/buttonZero"
+                android:backgroundTint="@color/regularButtonColor"
+                android:text="@string/_0"
+                android:textColor="@color/regularButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toBottomOf="@id/buttonEight"
+                app:layout_constraintLeft_toRightOf="@id/buttonSeven"/>
+
+            <Button
+                android:id="@+id/buttonDot"
+                android:backgroundTint="@color/regularButtonColor"
+                android:text="@string/dot"
+                android:textColor="@color/regularButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toBottomOf="@id/buttonNine"
+                app:layout_constraintLeft_toRightOf="@id/buttonEight" />
+
+            <Button
+                android:id="@+id/buttonX"
+                android:backgroundTint="@color/actionButtonColor"
+                android:text="@string/power"
+                android:textColor="@color/actionButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintLeft_toRightOf="@id/buttonThree" />
+
+            <Button
+                android:id="@+id/buttonDivide"
+                android:backgroundTint="@color/actionButtonColor"
+                android:text="@string/obeluse"
+                android:textColor="@color/actionButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toBottomOf="@id/buttonX"
+                app:layout_constraintLeft_toRightOf="@id/buttonThree" />
+
+            <Button
+                android:id="@+id/buttonPlus"
+                android:backgroundTint="@color/actionButtonColor"
+                android:text="@string/plus"
+                android:textColor="@color/actionButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toBottomOf="@id/buttonDivide"
+                app:layout_constraintLeft_toRightOf="@id/buttonThree" />
+
+            <Button
+                android:id="@+id/buttonMinus"
+                android:backgroundTint="@color/actionButtonColor"
+                android:text="@string/minus"
+                android:textColor="@color/actionButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toBottomOf="@id/buttonPlus"
+                app:layout_constraintLeft_toRightOf="@id/buttonThree" />
+
+            <Button
+                android:id="@+id/buttonClear"
+                android:backgroundTint="@color/actionButtonColor"
+                android:text="@string/clear"
+                android:textColor="@color/actionButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintLeft_toRightOf="@id/buttonX" />
+
+            <Button
+                android:id="@+id/buttonSubmit"
+                android:backgroundTint="@color/actionButtonColor"
+                android:text="@string/submitBtton"
+                android:textColor="@color/actionButtonTextColor"
+                android:layout_width="@dimen/regularButtonWidth"
+                android:layout_height="@dimen/regularButtonHeight"
+                android:layout_margin="@dimen/regularButtonMargin"
+                app:layout_constraintBottom_toBottomOf="@id/buttonMinus"
+                app:layout_constraintLeft_toRightOf="@id/buttonX" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/calcDisplay"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
             android:text="@string/_0"
-            android:textColor="@color/regularButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintTop_toBottomOf="@id/buttonEight"
-            app:layout_constraintLeft_toRightOf="@id/buttonSeven"/>
-
-        <Button
-            android:id="@+id/buttonDot"
-            android:backgroundTint="@color/regularButtonColor"
-            android:text="@string/dot"
-            android:textColor="@color/regularButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintTop_toBottomOf="@id/buttonNine"
-            app:layout_constraintLeft_toRightOf="@id/buttonEight" />
-
-        <Button
-            android:id="@+id/buttonX"
-            android:backgroundTint="@color/actionButtonColor"
-            android:text="@string/power"
-            android:textColor="@color/actionButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintLeft_toRightOf="@id/buttonThree" />
-
-        <Button
-            android:id="@+id/buttonDivide"
-            android:backgroundTint="@color/actionButtonColor"
-            android:text="@string/obeluse"
-            android:textColor="@color/actionButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintTop_toBottomOf="@id/buttonX"
-            app:layout_constraintLeft_toRightOf="@id/buttonThree" />
-
-        <Button
-            android:id="@+id/buttonPlus"
-            android:backgroundTint="@color/actionButtonColor"
-            android:text="@string/plus"
-            android:textColor="@color/actionButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintTop_toBottomOf="@id/buttonDivide"
-            app:layout_constraintLeft_toRightOf="@id/buttonThree" />
-
-        <Button
-            android:id="@+id/buttonMinus"
-            android:backgroundTint="@color/actionButtonColor"
-            android:text="@string/minus"
-            android:textColor="@color/actionButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintTop_toBottomOf="@id/buttonPlus"
-            app:layout_constraintLeft_toRightOf="@id/buttonThree" />
-
-        <Button
-            android:id="@+id/buttonClear"
-            android:backgroundTint="@color/actionButtonColor"
-            android:text="@string/clear"
-            android:textColor="@color/actionButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintLeft_toRightOf="@id/buttonX" />
-
-        <Button
-            android:id="@+id/buttonSubmit"
-            android:backgroundTint="@color/actionButtonColor"
-            android:text="@string/submitBtton"
-            android:textColor="@color/actionButtonTextColor"
-            android:layout_width="@dimen/regularButtonWidth"
-            android:layout_height="@dimen/regularButtonHeight"
-            android:layout_margin="@dimen/regularButtonMargin"
-            app:layout_constraintBottom_toBottomOf="@id/buttonMinus"
-            app:layout_constraintLeft_toRightOf="@id/buttonX" />
+            android:background="@drawable/display_rounded_background"
+            android:textSize="@dimen/displayTextSize"
+            app:layout_constraintBottom_toTopOf="@id/calcKeys"
+            app:layout_constraintTop_toBottomOf="@id/toolbar"
+            android:layout_margin="@dimen/calcDisplayMargin"
+            android:padding="@dimen/displayPadding"
+             />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <TextView
-        android:id="@+id/calcDisplay"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:text="@string/_0"
-        android:background="@drawable/display_rounded_background"
-        android:textSize="@dimen/displayTextSize"
-        app:layout_constraintBottom_toTopOf="@id/calcKeys"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_margin="@dimen/calcDisplayMargin"
-        android:padding="@dimen/displayPadding"
-         />
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/nav_view"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        app:headerLayout="@layout/nav_header"
+        app:menu="@menu/nav_menu" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.drawerlayout.widget.DrawerLayout>

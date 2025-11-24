@@ -7,4 +7,9 @@
     <dimen name="calcDisplayMargin">30dp</dimen>
     <dimen name="displayTextSize">26sp</dimen>
     <dimen name="displayPadding">10dp</dimen>
+    <dimen name="aboutMargins">16dp</dimen>
+    <dimen name="menuMarginTop">20dp</dimen>
+    <dimen name="tooltipLinearPadding">5dp</dimen>
+    <dimen name="menuHeaderIconEndMargin">20dp</dimen>
+    <dimen name="menuHeaderTextSize">16sp</dimen>
 </resources>

@@ -17,4 +17,11 @@
     <string name="plus">+</string>
     <string name="obeluse">÷</string>
     <string name="power">×</string>
+    <string name="navMain">Главная</string>
+    <string name="navAbout">О приложении</string>
+    <string name="aboutImage">about image</string>
+    <string name="aboutClose">Назад</string>
+    <string name="navOpen">Открыть меню</string>
+    <string name="navClose">Закрыть меню</string>
+    <string name="menuHeaderIconDescription">Описание контента</string>
 </resources>

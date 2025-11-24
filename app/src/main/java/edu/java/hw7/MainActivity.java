@@ -1,42 +1,82 @@
 package edu.java.hw7;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.TextView;
-import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
+import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+import android.view.MenuItem;
+import com.google.android.material.navigation.NavigationView;
+import edu.java.hw7.databinding.ActivityMainBinding;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
 
     private static final String KEY_CURRENT_INPUT = "current_input";
-    private TextView calcDisplay;
+    private ActivityMainBinding binding;
     private StringBuilder currentInput;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main, (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-    calcDisplay = findViewById(R.id.calcDisplay);
+
+        setSupportActionBar(binding.toolbar);
+
+        DrawerLayout drawerLayout = binding.drawerLayout;
+        NavigationView navigationView = binding.navView;
+        navigationView.setNavigationItemSelectedListener(this);
+
+        // Настройка букргера
+        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
+                this,
+                drawerLayout,
+                binding.toolbar,
+                R.string.navOpen,
+                R.string.navClose
+        );
+        drawerLayout.addDrawerListener(toggle);
+        toggle.syncState();
+
+
     currentInput = new StringBuilder();
 
     if (savedInstanceState != null) {
         String savedInput = savedInstanceState.getString(KEY_CURRENT_INPUT, "");
         currentInput.append(savedInput);
-        calcDisplay.setText(savedInput.isEmpty() ? "0" : savedInput);
+        binding.calcDisplay.setText(savedInput.isEmpty() ? "0" : savedInput);
     } else {
-        calcDisplay.setText("0");
+        binding.calcDisplay.setText("0");
     }
 
     setupButtonListeners();
+    }
+
+    @Override
+    public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+        int id = item.getItemId();
+
+        if (id == R.id.navHome) {
+        } else if (id == R.id.navAbout) {
+            Intent intent = new Intent(this, AboutActivity.class);
+            startActivity(intent);
+        }
+
+        binding.drawerLayout.closeDrawer(GravityCompat.START);
+        return true;
     }
 
     @Override
@@ -46,44 +86,42 @@ public class MainActivity extends AppCompatActivity {
     }
     private void setupButtonListeners() {
 
-        setClickListener(R.id.buttonZero, "0");
-        setClickListener(R.id.buttonOne, "1");
-        setClickListener(R.id.buttonTwo, "2");
-        setClickListener(R.id.buttonThree, "3");
-        setClickListener(R.id.buttonFour, "4");
-        setClickListener(R.id.buttonFive, "5");
-        setClickListener(R.id.buttonSix, "6");
-        setClickListener(R.id.buttonSeven, "7");
-        setClickListener(R.id.buttonEight, "8");
-        setClickListener(R.id.buttonNine, "9");
-        setClickListener(R.id.buttonDot, ".");
+        binding.buttonZero.setOnClickListener(v -> appendInput("0"));
+        binding.buttonOne.setOnClickListener(v -> appendInput("1"));
+        binding.buttonTwo.setOnClickListener(v -> appendInput("2"));
+        binding.buttonThree.setOnClickListener(v -> appendInput("3"));
+        binding.buttonFour.setOnClickListener(v -> appendInput("4"));
+        binding.buttonFive.setOnClickListener(v -> appendInput("5"));
+        binding.buttonSix.setOnClickListener(v -> appendInput("6"));
+        binding.buttonSeven.setOnClickListener(v -> appendInput("7"));
+        binding.buttonEight.setOnClickListener(v -> appendInput("8"));
+        binding.buttonNine.setOnClickListener(v -> appendInput("9"));
+        binding.buttonDot.setOnClickListener(v -> appendInput("."));
 
-        setClickListener(R.id.buttonPlus, "+");
-        setClickListener(R.id.buttonMinus, "-");
-        setClickListener(R.id.buttonX, "×");
-        setClickListener(R.id.buttonDivide, "÷");
+        binding.buttonPlus.setOnClickListener(v -> appendInput("+"));
+        binding.buttonMinus.setOnClickListener(v -> appendInput("-"));
+        binding.buttonX.setOnClickListener(v -> appendInput("×"));
+        binding.buttonDivide.setOnClickListener(v -> appendInput("÷"));
 
-        findViewById(R.id.buttonClear).setOnClickListener(v -> {
+        binding.buttonClear.setOnClickListener(v -> {
             currentInput.setLength(0);
-            calcDisplay.setText("0");
+            binding.calcDisplay.setText("0");
         });
 
-        findViewById(R.id.buttonSubmit).setOnClickListener(v -> {
+        binding.buttonSubmit.setOnClickListener(v -> {
             String result = evaluateExpression(currentInput.toString());
-            calcDisplay.setText(result);
+            binding.calcDisplay.setText(result);
             currentInput.setLength(0);
             currentInput.append(result);
         });
     }
 
-    private void setClickListener(int buttonId, String value) {
-        findViewById(buttonId).setOnClickListener(v -> {
-            if (calcDisplay.getText().toString().equals("0") && !value.equals(".")) {
-                currentInput.setLength(0);
-            }
-            currentInput.append(value);
-            calcDisplay.setText(currentInput.toString());
-        });
+    private void appendInput(String value) {
+        if (binding.calcDisplay.getText().toString().equals("0") && !value.equals(".")) {
+            currentInput.setLength(0);
+        }
+        currentInput.append(value);
+        binding.calcDisplay.setText(currentInput.toString());
     }
 
     private String evaluateExpression(String expression) {

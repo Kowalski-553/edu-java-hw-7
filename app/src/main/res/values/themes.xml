@@ -1,7 +1,8 @@
 <resources>
-    <style name="Base.Theme.Calculator" parent="Theme.Material3.DayNight">
+    <style name="Base.Theme.Calculator" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/actionButtonColor</item>
         <item name="android:statusBarColor">@color/black</item>
         <item name="android:windowBackground">@color/white</item>
+        <item name="colorControlActivated">#FF1100</item>
     </style>
 </resources>

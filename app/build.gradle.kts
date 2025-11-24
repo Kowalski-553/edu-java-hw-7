@@ -5,6 +5,9 @@ plugins {
 android {
     namespace = "edu.java.hw7"
     compileSdk = 36
+    buildFeatures {
+        viewBinding = true
+    }
 
     defaultConfig {
         applicationId = "edu.java.hw7"
