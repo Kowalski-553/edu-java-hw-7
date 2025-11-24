@@ -24,4 +24,8 @@
     <string name="navOpen">Открыть меню</string>
     <string name="navClose">Закрыть меню</string>
     <string name="menuHeaderIconDescription">Описание контента</string>
+    <string name="exitAboutDialogTitle">Подтвердите выход</string>
+    <string name="exitAboutDialogMessage">Вы хотите вернуться на главный экран?</string>
+    <string name="exitAboutDialogYes">Да</string>
+    <string name="exitAboutDialogCancel">Отмена</string>
 </resources>

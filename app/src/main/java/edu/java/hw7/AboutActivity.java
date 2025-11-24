@@ -4,12 +4,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import android.view.MenuItem;
 import com.google.android.material.navigation.NavigationView;
-import android.widget.Button;
 import edu.java.hw7.databinding.ActivityAboutBinding;
 
 public class AboutActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
@@ -37,8 +37,18 @@ public class AboutActivity extends AppCompatActivity implements NavigationView.O
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
-        binding.goBack.setOnClickListener(v -> finish());
-
+        binding.goBack.setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.exitAboutDialogTitle)
+                    .setMessage(R.string.exitAboutDialogMessage)
+                    .setPositiveButton(R.string.exitAboutDialogYes, (dialog, which) -> {
+                        finish();
+                    })
+                    .setNegativeButton(R.string.exitAboutDialogCancel, (dialog, which) -> {
+                        dialog.dismiss();
+                    })
+                    .show();
+        });
     }
 
     @Override
